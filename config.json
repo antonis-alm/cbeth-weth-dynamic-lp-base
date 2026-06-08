@@ -1,0 +1,43 @@
+{
+  "chain": "base",
+  "protocol": "aerodrome_slipstream",
+  "pool": "CBETH/WETH/1",
+  "base_token": "CBETH",
+  "quote_token": "WETH",
+  "portfolio_pct": 0.5,
+  "max_position_usd": 10000,
+  "min_position_usd": 2,
+  "stop_loss_pct": -0.15,
+  "max_exposure_pct": 1.0,
+  "max_slippage_bps": 50,
+  "min_health_factor": 1.5,
+  "take_profit_pcts": [
+    0.2,
+    0.5
+  ],
+  "time_horizon_hours": 168,
+  "range_width_pct": 5,
+  "rebalance_tolerance_pct": 0.01,
+  "rebalance_protocol": "uniswap_v3",
+  "force_action": "",
+  "force_position_id": "",
+  "token_funding": [
+    {
+      "symbol": "CBETH",
+      "address": "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
+      "amount": "5",
+      "amount_type": "usd"
+    },
+    {
+      "symbol": "WETH",
+      "address": "0x4200000000000000000000000000000000000006",
+      "amount": "5",
+      "amount_type": "usd"
+    }
+  ],
+  "anvil_funding": {
+    "ETH": 10,
+    "CBETH": 5,
+    "WETH": 5
+  }
+}
