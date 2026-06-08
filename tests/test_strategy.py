@@ -4,6 +4,8 @@ from types import SimpleNamespace
 
 import pytest
 
+from almanak.framework.market import ILExposureUnavailableError
+
 from strategy import CbethWethDynamicLpBaseStrategy
 
 
@@ -192,6 +194,25 @@ def test_hold_with_active_position_no_exit_signal():
     strategy._range_upper = Decimal("1.3")
 
     intent = strategy.decide(make_market(il_ratio=Decimal("0.01"), net_pnl_ratio=Decimal("0.05"), hf=Decimal("2.0")))
+
+    assert intent.intent_type.value == "HOLD"
+
+
+def test_hold_when_il_exposure_is_unavailable():
+    strategy = make_strategy()
+    strategy._position_id = "71837371"
+    strategy._entry_time = datetime.now(UTC)
+    strategy._range_lower = Decimal("0.9")
+    strategy._range_upper = Decimal("1.3")
+
+    market = make_market(hf=Decimal("2.0"))
+
+    def il_unavailable(*args, **kwargs):
+        raise ILExposureUnavailableError(position="71837371", reason="Position not found")
+
+    market.il_exposure = il_unavailable
+
+    intent = strategy.decide(market)
 
     assert intent.intent_type.value == "HOLD"
 

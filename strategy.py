@@ -6,7 +6,11 @@ from decimal import Decimal, InvalidOperation
 from typing import Any, Optional
 
 from almanak.framework.intents import Intent
-from almanak.framework.market import MarketSnapshot, SlippageEstimateUnavailableError
+from almanak.framework.market import (
+    ILExposureUnavailableError,
+    MarketSnapshot,
+    SlippageEstimateUnavailableError,
+)
 from almanak.framework.strategies import IntentStrategy, almanak_strategy
 
 
@@ -296,7 +300,7 @@ class CbethWethDynamicLpBaseStrategy(IntentStrategy):
 
         try:
             exposure = market.il_exposure(position_id=self._position_id, fees_earned=self._fees_earned_usd)
-        except (ValueError, KeyError, AttributeError, TypeError):
+        except (ILExposureUnavailableError, ValueError, KeyError, AttributeError, TypeError):
             return None, None
 
         data = getattr(exposure, "data", exposure)
